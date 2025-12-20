@@ -1,26 +1,15 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
-import { MantineProvider } from "@mantine/core";
-import { Notifications } from "@mantine/notifications";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-
-import "@mantine/core/styles.css";
-import "@mantine/notifications/styles.css";
-
-import App from "./App";
-
-const queryClient = new QueryClient();
+import AppRouter from "./app/router/AppRouter";
+import { AppProviders } from "./app/providers/AppProviders";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <QueryClientProvider client={queryClient}>
-      <MantineProvider defaultColorScheme="light">
-        <Notifications position="top-right" />
-        <BrowserRouter>
-          <App />
-        </BrowserRouter>
-      </MantineProvider>
-    </QueryClientProvider>
+    <AppProviders>
+      <BrowserRouter>
+        <AppRouter />
+      </BrowserRouter>
+    </AppProviders>
   </React.StrictMode>
 );
